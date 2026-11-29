@@ -14,6 +14,12 @@ Pages with fewer than 100 Arabic words use a compact page frame and natural word
 
 Run `python3 tools/verify_quran_data.py` to check chapter, ayah, page and marker integrity against the bundled Tanzil source. Pass the official QuranEnc `malay_basumayyah.sqlite` file as an optional argument to verify every Malay translation byte for byte.
 
+## Export user settings
+
+Open **Isi → Sandaran tetapan → Eksport semua tetapan** to download a dated JSON file of this browser's saved app data. Save any reading edits first. The export includes added readings, checklist selections and ordering, Arabic edits, theme, daily progress, Quran reader preferences, bookmarks, favourites and recent reading history. It also preserves legacy and recovery values exactly as stored. Data from other apps and cached Quran texts/fonts are excluded.
+
+Export works offline after the updated app has loaded once and does not modify saved settings. The file uses format `himpunan-amalan-khazanah-settings`, `schemaVersion: 1`, a UTC `exportedAt` timestamp and a `storage` object containing the original `uwa-` keys and raw string values. An empty or damaged saved value is retained without conversion. This feature exports saved data; importing/restoring a file is not yet available. On mobile, keep the downloaded JSON in Files or your preferred backup location.
+
 ## Structure
 
 ```text

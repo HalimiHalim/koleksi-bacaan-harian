@@ -339,6 +339,12 @@ html[data-arabic-editing="true"] .arabic-reset {
 .toc h2 { margin:0 0 4px; color:var(--green); }
 .toc-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .toc-heading h2 { margin:0; }
+.settings-backup { margin:14px 0; padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--surface-2); }
+.settings-backup summary { min-height:44px; align-content:center; color:var(--primary); font-weight:800; cursor:pointer; }
+.settings-backup p { color:var(--muted); font-size:.9rem; line-height:1.5; }
+.settings-backup button { min-height:44px; }
+.settings-backup summary:focus-visible, .settings-backup button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.settings-backup .app-feedback { margin-bottom:0; color:var(--primary); }
 .action-primary, .action-secondary {
   border:1px solid var(--primary); border-radius:999px; padding:9px 16px;
   font:inherit; font-weight:800; cursor:pointer;
@@ -981,7 +987,7 @@ body[data-current-view="reference"] #allday-view { display:none; }
 #quran-selection[hidden] { display:none; }
 #quran-selection .picker-actions { justify-content:flex-start; }
 </style>
-<link rel="stylesheet" href="./quran/reader.css?v=300">
+<link rel="stylesheet" href="./quran/reader.css?v=301">
 </head>
 <body>
 <div class="shell">
@@ -1164,6 +1170,12 @@ body[data-current-view="reference"] #allday-view { display:none; }
 
   <section class="toc" id="kandungan">
     <div class="toc-heading"><h2>Kandungan</h2><button type="button" class="action-primary" id="add-reading">＋ Tambah</button></div>
+    <details class="settings-backup">
+      <summary>Sandaran tetapan</summary>
+      <p id="export-settings-description">Eksport semua tetapan yang disimpan pada peranti ini: bacaan tambahan, pilihan dan susunan checklist, suntingan Arab, tema, kemajuan harian serta tetapan Quran, penanda buku dan petikan kegemaran. Simpan perubahan bacaan sebelum mengeksport.</p>
+      <button type="button" class="action-secondary" id="export-settings" aria-describedby="export-settings-description">Eksport semua tetapan</button>
+      <p class="app-feedback" id="export-settings-status" role="status" aria-live="polite"></p>
+    </details>
     <p class="app-feedback" id="app-feedback" role="status" aria-live="polite"></p>
     <p class="sub">Tekan nombor atau nama zikir untuk terus ke bahagian tersebut.</p>
     <table>
@@ -1784,8 +1796,8 @@ applySavedArabicEdits();
 setTheme(getSavedTheme() || 'emerald');
 </script>
 
-<script src="./source-delete.js?v=300"></script>
-<script src="./quran/checklist.js?v=300"></script>
+<script src="./source-delete.js?v=301"></script>
+<script src="./quran/checklist.js?v=301"></script>
 <script>
 /* ===== MARK 7 · DAILY FLOW ===== */
 (() => {
@@ -3437,8 +3449,9 @@ setTheme(getSavedTheme() || 'emerald');
 })();
 </script>
 
-<script src="./quran/favourites.js?v=300"></script>
-<script src="./quran/recent.js?v=300"></script>
-<script src="./quran/reader.js?v=300"></script>
+<script src="./quran/favourites.js?v=301"></script>
+<script src="./quran/recent.js?v=301"></script>
+<script src="./quran/reader.js?v=301"></script>
+<script src="./user-settings.js?v=301"></script>
 </body>
 </html>
