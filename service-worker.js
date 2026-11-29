@@ -1,4 +1,4 @@
-const CACHE_NAME = "uwa-bacaan-harian-v301-export-settings";
+const CACHE_NAME = "uwa-bacaan-harian-v302-settings-restore";
 const INDEX_URL = "./index.html";
 const ROOT_URL = "./";
 const APP_SHELL = [
@@ -6,14 +6,14 @@ const APP_SHELL = [
   INDEX_URL,
   "./manifest.webmanifest",
   "./fonts/NotoNaskhArabic-wght.ttf",
-  "./quran/reader.css?v=301",
-  "./quran/reader.js?v=301",
+  "./quran/reader.css?v=302",
+  "./quran/reader.js?v=302",
   "./quran/chapters.json",
-  "./quran/checklist.js?v=301",
-  "./source-delete.js?v=301",
-  "./quran/recent.js?v=301",
-  "./quran/favourites.js?v=301",
-  "./user-settings.js?v=301",
+  "./quran/checklist.js?v=302",
+  "./source-delete.js?v=302",
+  "./quran/recent.js?v=302",
+  "./quran/favourites.js?v=302",
+  "./user-settings.js?v=302",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png"

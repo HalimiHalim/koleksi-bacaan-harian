@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Himpunan Amalan Khazanah">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Himpunan Amalan Khazanah · Himpunan Bacaan dan Panduan Islam</title>
+<script src="./user-settings.js?v=302"></script>
 <script>
 (function () {
   try {
@@ -185,7 +186,7 @@ a { color:var(--green-2); }
   right:18px;
   z-index:3;
 }
-.hero-theme .theme-toggle {
+.hero-theme .settings-toggle {
   border:1px solid rgba(255,255,255,.22);
   background:rgba(255,253,248,.95);
   color:var(--primary);
@@ -227,36 +228,6 @@ a { color:var(--green-2); }
   padding:8px 12px;
   font-weight:700;
   box-shadow:var(--control-shadow);
-}
-.theme-control {
-  position:relative;
-}
-.theme-toggle {
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-}
-.theme-toggle::after {
-  content:"";
-  width:0;
-  height:0;
-  border-left:4px solid transparent;
-  border-right:4px solid transparent;
-  border-top:5px solid currentColor;
-}
-.theme-menu {
-  position:absolute;
-  right:0;
-  top:calc(100% + 8px);
-  width:min(230px, calc(100vw - 28px));
-  padding:6px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:16px;
-  box-shadow:var(--menu-shadow);
-}
-.theme-menu[hidden] {
-  display:none;
 }
 .theme-option {
   width:100%;
@@ -339,12 +310,6 @@ html[data-arabic-editing="true"] .arabic-reset {
 .toc h2 { margin:0 0 4px; color:var(--green); }
 .toc-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .toc-heading h2 { margin:0; }
-.settings-backup { margin:14px 0; padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--surface-2); }
-.settings-backup summary { min-height:44px; align-content:center; color:var(--primary); font-weight:800; cursor:pointer; }
-.settings-backup p { color:var(--muted); font-size:.9rem; line-height:1.5; }
-.settings-backup button { min-height:44px; }
-.settings-backup summary:focus-visible, .settings-backup button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-.settings-backup .app-feedback { margin-bottom:0; color:var(--primary); }
 .action-primary, .action-secondary {
   border:1px solid var(--primary); border-radius:999px; padding:9px 16px;
   font:inherit; font-weight:800; cursor:pointer;
@@ -896,7 +861,7 @@ body[data-current-view="reference"] #allday-view { display:none; }
     top:14px;
     right:14px;
   }
-  .hero-theme .theme-toggle {
+  .hero-theme .settings-toggle {
     padding:9px 12px;
     font-size:.92rem;
   }
@@ -986,23 +951,34 @@ body[data-current-view="reference"] #allday-view { display:none; }
 #quran-routine .routine-large-progress { min-width:56px; }
 #quran-selection[hidden] { display:none; }
 #quran-selection .picker-actions { justify-content:flex-start; }
+.hero-theme .settings-toggle { display:grid; place-items:center; width:44px; height:44px; padding:9px; cursor:pointer; }
+.settings-dialog { width:min(520px, calc(100% - 24px)); max-height:85vh; max-height:85dvh; box-sizing:border-box; padding:0 20px 20px; border:1px solid var(--line); border-radius:20px; background:var(--surface); color:var(--ink); box-shadow:var(--menu-shadow); overscroll-behavior:contain; }
+.settings-dialog::backdrop { background:rgba(0,0,0,.48); }
+.settings-heading { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 0; background:var(--surface); border-bottom:1px solid var(--line); }
+.settings-heading h2 { margin:0; color:var(--primary); }
+.settings-heading button { min-width:44px; min-height:44px; border:1px solid var(--line); border-radius:50%; font:inherit; font-size:1.6rem; background:var(--surface-2); color:var(--primary); cursor:pointer; }
+.settings-section { padding-top:16px; }
+.settings-section + .settings-section { margin-top:16px; border-top:1px solid var(--line); }
+.settings-section h3 { margin:0; color:var(--primary); font-size:1.1rem; }
+.settings-section p { font-size:.92rem; line-height:1.55; color:var(--muted); overflow-wrap:anywhere; }
+.settings-themes { display:grid; gap:4px; }
+.settings-dialog button { min-height:44px; font:inherit; cursor:pointer; }
+.settings-dialog button:focus-visible, .settings-toggle:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.settings-dialog button:disabled { opacity:.6; cursor:wait; }
+.settings-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.restore-confirmation { margin-top:16px; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface-2); }
+.restore-confirmation h4 { margin:0; color:var(--primary); }
+.settings-status:empty { display:none; }
+.settings-section .settings-status { color:var(--primary); font-weight:700; }
+html:has(.settings-dialog[open]) { overflow:hidden; }
 </style>
-<link rel="stylesheet" href="./quran/reader.css?v=301">
+<link rel="stylesheet" href="./quran/reader.css?v=302">
 </head>
 <body>
 <div class="shell">
   <header class="hero">
     <div class="hero-theme">
-      <div class="theme-control">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">Theme</button>
-        <div class="theme-menu" id="theme-menu" role="menu" hidden>
-          <button type="button" class="theme-option" role="menuitemradio" data-theme="emerald" aria-checked="true">Emerald Classic</button>
-          <button type="button" class="theme-option" role="menuitemradio" data-theme="midnight" aria-checked="false">Midnight</button>
-          <button type="button" class="theme-option" role="menuitemradio" data-theme="sepia" aria-checked="false">Warm Sepia</button>
-          <button type="button" class="theme-option" role="menuitemradio" data-theme="minimal" aria-checked="false">Minimal Light</button>
-          <button type="button" class="theme-option" role="menuitemradio" data-theme="royal" aria-checked="false">Royal Green</button>
-        </div>
-      </div>
+      <button type="button" class="settings-toggle" id="settings-toggle" aria-label="Tetapan" title="Tetapan" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-dialog"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 3-.6 2.2-2 .9L4.3 5.5 2.8 8l1.6 1.6v2.3L2.8 13.5 4.3 16l2.1-.6 2 .9L9 18.5h3l.6-2.2 2-.9 2.1.6 1.5-2.5-1.6-1.6V9.6L18.2 8l-1.5-2.5-2.1.6-2-.9L12 3Z" transform="translate(1.5 1.2)"/><circle cx="12" cy="12" r="3"/></svg></button>
     </div>
     <h1>Himpunan Amalan Khazanah</h1>
     <p>Himpunan Bacaan dan Panduan Islam</p>
@@ -1170,12 +1146,6 @@ body[data-current-view="reference"] #allday-view { display:none; }
 
   <section class="toc" id="kandungan">
     <div class="toc-heading"><h2>Kandungan</h2><button type="button" class="action-primary" id="add-reading">＋ Tambah</button></div>
-    <details class="settings-backup">
-      <summary>Sandaran tetapan</summary>
-      <p id="export-settings-description">Eksport semua tetapan yang disimpan pada peranti ini: bacaan tambahan, pilihan dan susunan checklist, suntingan Arab, tema, kemajuan harian serta tetapan Quran, penanda buku dan petikan kegemaran. Simpan perubahan bacaan sebelum mengeksport.</p>
-      <button type="button" class="action-secondary" id="export-settings" aria-describedby="export-settings-description">Eksport semua tetapan</button>
-      <p class="app-feedback" id="export-settings-status" role="status" aria-live="polite"></p>
-    </details>
     <p class="app-feedback" id="app-feedback" role="status" aria-live="polite"></p>
     <p class="sub">Tekan nombor atau nama zikir untuk terus ke bahagian tersebut.</p>
     <table>
@@ -1589,10 +1559,43 @@ body[data-current-view="reference"] #allday-view { display:none; }
   <footer>Himpunan Bacaan dan Panduan Islam</footer>
 </div>
 
+<dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+  <div class="settings-heading"><h2 id="settings-title">Tetapan</h2><button type="button" id="settings-close" aria-label="Tutup tetapan">×</button></div>
+  <section class="settings-section" id="settings-appearance" aria-labelledby="appearance-title">
+    <h3 id="appearance-title">Paparan</h3>
+    <p id="app-theme-label">Tema aplikasi</p>
+    <div class="settings-themes" role="radiogroup" aria-labelledby="app-theme-label">
+      <button type="button" class="theme-option" role="radio" data-theme="emerald" aria-checked="true">Emerald Classic</button>
+      <button type="button" class="theme-option" role="radio" data-theme="midnight" aria-checked="false">Midnight</button>
+      <button type="button" class="theme-option" role="radio" data-theme="sepia" aria-checked="false">Warm Sepia</button>
+      <button type="button" class="theme-option" role="radio" data-theme="minimal" aria-checked="false">Minimal Light</button>
+      <button type="button" class="theme-option" role="radio" data-theme="royal" aria-checked="false">Royal Green</button>
+    </div>
+  </section>
+  <section class="settings-section" aria-labelledby="backup-title">
+    <h3 id="backup-title">Sandaran &amp; Pemulihan</h3>
+    <p id="export-settings-description">Muat turun semua data peribadi dan tetapan pada peranti ini sebagai fail JSON. Simpan suntingan bacaan terlebih dahulu.</p>
+    <button type="button" class="action-secondary" id="export-settings" aria-describedby="export-settings-description">Eksport data</button>
+    <div id="restore-picker">
+      <p id="restore-settings-description">Pilih fail sandaran JSON untuk menggantikan data peribadi semasa. Fail akan disemak sebelum anda mengesahkan pemulihan.</p>
+      <button type="button" class="action-secondary" id="restore-settings" aria-describedby="restore-settings-description">Pulihkan data</button>
+      <input type="file" id="restore-settings-file" accept=".json,application/json" hidden>
+    </div>
+    <div id="restore-confirmation" class="restore-confirmation" hidden>
+      <h4>Ganti data peribadi semasa?</h4>
+      <p id="restore-file-summary"></p>
+      <p>Semua data peribadi aplikasi pada peranti ini akan diganti dengan sandaran ini, termasuk bacaan tambahan, susunan, tanda checklist, tema dan data peribadi Quran. Data tidak digabungkan.</p>
+      <p>Gunakan <strong>Eksport data</strong> di atas untuk menyimpan data semasa terlebih dahulu. Tutup tab aplikasi lain sebelum meneruskan. Aplikasi akan dimuat semula selepas pemulihan.</p>
+      <div class="settings-actions"><button type="button" class="action-secondary" id="restore-cancel">Batal</button><button type="button" class="action-danger" id="restore-confirm">Ganti &amp; pulihkan</button></div>
+    </div>
+    <button type="button" class="action-secondary" id="restore-retry-recovery" hidden>Cuba pulihkan data asal</button>
+    <p id="export-settings-status" class="settings-status" role="status" aria-live="polite"></p>
+    <p id="restore-settings-status" class="settings-status" role="alert"></p>
+  </section>
+</dialog>
+
 <script>
 let arabicScale = 1;
-const themeToggle = document.getElementById('theme-toggle');
-const themeMenu = document.getElementById('theme-menu');
 const themeOptions = Array.from(document.querySelectorAll('.theme-option'));
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const editArabicToggle = document.getElementById('edit-arabic-toggle');
@@ -1746,31 +1749,20 @@ function setTheme(theme) {
   themeOptions.forEach((option) => {
     option.setAttribute('aria-checked', String(option.dataset.theme === nextTheme));
   });
-  themeToggle.setAttribute('aria-label', `Theme: ${themes[nextTheme].label}`);
   if (themeMeta) themeMeta.setAttribute('content', themes[nextTheme].color);
   saveTheme(nextTheme);
 }
-function closeThemeMenu() {
-  themeMenu.hidden = true;
-  themeToggle.setAttribute('aria-expanded', 'false');
-}
-themeToggle.addEventListener('click', () => {
-  const willOpen = themeMenu.hidden;
-  themeMenu.hidden = !willOpen;
-  themeToggle.setAttribute('aria-expanded', String(willOpen));
-});
 themeOptions.forEach((option) => {
-  option.addEventListener('click', () => {
-    setTheme(option.dataset.theme);
-    closeThemeMenu();
-    themeToggle.focus();
+  option.addEventListener('click', () => setTheme(option.dataset.theme));
+  option.addEventListener('keydown', event => {
+    if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const index = themeOptions.indexOf(option);
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? themeOptions.length - 1 :
+      (index + (['ArrowDown', 'ArrowRight'].includes(event.key) ? 1 : -1) + themeOptions.length) % themeOptions.length;
+    themeOptions[next].click();
+    themeOptions[next].focus();
   });
-});
-document.addEventListener('click', (event) => {
-  if (!event.target.closest('.theme-control')) closeThemeMenu();
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeThemeMenu();
 });
 arabicBlocks.forEach((block) => {
   const zikirId = getZikirId(block);
@@ -1796,8 +1788,8 @@ applySavedArabicEdits();
 setTheme(getSavedTheme() || 'emerald');
 </script>
 
-<script src="./source-delete.js?v=301"></script>
-<script src="./quran/checklist.js?v=301"></script>
+<script src="./source-delete.js?v=302"></script>
+<script src="./quran/checklist.js?v=302"></script>
 <script>
 /* ===== MARK 7 · DAILY FLOW ===== */
 (() => {
@@ -3449,9 +3441,8 @@ setTheme(getSavedTheme() || 'emerald');
 })();
 </script>
 
-<script src="./quran/favourites.js?v=301"></script>
-<script src="./quran/recent.js?v=301"></script>
-<script src="./quran/reader.js?v=301"></script>
-<script src="./user-settings.js?v=301"></script>
+<script src="./quran/favourites.js?v=302"></script>
+<script src="./quran/recent.js?v=302"></script>
+<script src="./quran/reader.js?v=302"></script>
 </body>
 </html>

@@ -14,11 +14,15 @@ Pages with fewer than 100 Arabic words use a compact page frame and natural word
 
 Run `python3 tools/verify_quran_data.py` to check chapter, ayah, page and marker integrity against the bundled Tanzil source. Pass the official QuranEnc `malay_basumayyah.sqlite` file as an optional argument to verify every Malay translation byte for byte.
 
-## Export user settings
+## Settings, export and restore
 
-Open **Isi → Sandaran tetapan → Eksport semua tetapan** to download a dated JSON file of this browser's saved app data. Save any reading edits first. The export includes added readings, checklist selections and ordering, Arabic edits, theme, daily progress, Quran reader preferences, bookmarks, favourites and recent reading history. It also preserves legacy and recovery values exactly as stored. Data from other apps and cached Quran texts/fonts are excluded.
+Use the **gear icon → Tetapan** in the header. **Paparan → Tema aplikasi** retains all five themes and applies changes immediately. **Sandaran & Pemulihan** provides **Eksport data** and **Pulihkan data**; the previous backup controls in Isi have moved here.
 
-Export works offline after the updated app has loaded once and does not modify saved settings. The file uses format `himpunan-amalan-khazanah-settings`, `schemaVersion: 1`, a UTC `exportedAt` timestamp and a `storage` object containing the original `uwa-` keys and raw string values. An empty or damaged saved value is retained without conversion. This feature exports saved data; importing/restoring a file is not yet available. On mobile, keep the downloaded JSON in Files or your preferred backup location.
+Export downloads a dated JSON file of this browser's saved personal data. Save reading edits first. To restore, select an exported JSON file, review the confirmation, optionally use **Eksport data** to save current data, then choose **Ganti & pulihkan**. Restore replaces personal app data rather than merging. Close other app tabs during replacement. Successful restore reloads the app. Static readings, Quran datasets, fonts and unrelated browser storage are not replaced.
+
+Both actions work offline after the updated app shell has been cached. Previously unopened Quran texts still require their normal first online visit. See [the version-1 schema, validation and recovery details](SETTINGS_BACKUP.md). Existing version-1 exports remain compatible when their supported data is valid; damaged or unsupported records are preserved by export but rejected by restore.
+
+Run `node tools/verify_user_settings.cjs` and `node tools/verify_user_settings_restore.cjs` for model checks. Browser suites `verify_settings_browser.cjs`, `verify_settings_pwa.cjs` and `verify_settings_reader_regression.cjs` use Playwright and system Chrome, with their server URLs and evidence paths configurable through environment variables. PWA upgrade tests require a disposable baseline directory; never point `SETTINGS_UPGRADE_STAGE` at the live checkout.
 
 ## Structure
 
